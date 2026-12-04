@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAMESCUSA | Catálogo Oficial Uruguay</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #111111;
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* Mitad Izquierda: Mujer y Hombre lado a lado */
+        .columna-foto {
+            flex: 1.15;
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+            background-color: #f4f4f4;
+        }
+        .foto-modelo {
+            width: 50%;
+            height: 100vh;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+        }
+        .marca-agua-foto {
+            position: absolute;
+            bottom: 25px;
+            left: 25px;
+            background: rgba(17, 17, 17, 0.75);
+            color: #ffffff;
+            padding: 6px 14px;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* Mitad Derecha: Panel Minimalista JAMESCUSA */
+        .columna-info {
+            flex: 0.85;
+            background-color: #ffffff;
+            padding: 40px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            max-width: 620px;
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eeeeee;
+            padding-bottom: 18px;
+            margin-bottom: 25px;
+        }
+        .logo-marca {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .logo-marca img {
+            width: 78px;
+            height: 78px;
+            object-fit: contain;
+        }
+        .logo-nombre {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #111111;
+        }
+        .logo-nombre span {
+            color: #f58220;
+        }
+        .ubicacion {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #777777;
+        }
+
+        .contenido-principal h1 {
+            font-size: 28px;
+            font-weight: 300;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            line-height: 1.25;
+            margin-bottom: 12px;
+            color: #111111;
+        }
+        .descripcion {
+            font-size: 14px;
+            color: #555555;
+            line-height: 1.6;
+            margin-bottom: 22px;
+            font-weight: 300;
+        }
+
+        .categorias-lista {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #222222;
+        }
+        .categorias-lista span {
+            border-bottom: 2px solid #f58220;
+            padding-bottom: 3px;
+            font-weight: 600;
+        }
+
+        .acciones {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px 20px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.25s ease;
+        }
+                .btn-principal {
+            background-color: #ffe600;
+            color: #2d3277;
+            border: none;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(255, 230, 0, 0.45);
+        }
+        .btn-principal:hover {
+            background-color: #f5dc00;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 230, 0, 0.6);
+        }
+        .btn-secundario {
+            background-color: #25d366;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
+        }
+        .btn-secundario:hover {
+            background-color: #1ebe5d;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(37, 211, 102, 0.5);
+        }
+
+        .bloque-qr {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding-top: 20px;
+            border-top: 1px solid #eeeeee;
+        }
+        .bloque-qr img {
+            width: 82px;
+            height: 82px;
+            border: 1px solid #e5e5e5;
+            padding: 4px;
+        }
+        .qr-texto h4 {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            color: #111111;
+        }
+        .qr-texto p {
+            font-size: 12px;
+            color: #666666;
+            line-height: 1.4;
+        }
+
+        @media (max-width: 850px) {
+            body { flex-direction: column; }
+            .columna-foto { min-height: 50vh; }
+            .foto-modelo { height: 50vh; }
+            .columna-info { padding: 30px 22px; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+        <div class="columna-foto">
+        <img src="IMG/mujer.jpg" alt="Mujer JAMESCUSA" class="foto-modelo">
+        <img src="IMG/hombre.jpg" alt="Hombre JAMESCUSA" class="foto-modelo">
+        <div class="marca-agua-foto">MONTEVIDEO • URUGUAY</div>
+    </div>
+
+
+    <div class="columna-info">
+        <div>
+            <div class="top-nav">
+                <div class="logo-marca">
+                    <img src="IMG/logo.jpg" alt="Logo JAMESCUSA">
+                    <div class="logo-nombre">JAMES<span>CUSA</span></div>
+                </div>
+                <div class="ubicacion">Montevideo • UY</div>
+            </div>
+
+            <div class="contenido-principal">
+                <h1>Lo que necesitás, más cerca tuyo</h1>
+                <p class="descripcion">
+                    Explora nuestra selección de indumentaria, calzado, hogar, accesorios y artículos de colección con compra protegida y envíos a todo Uruguay a través de Mercado Libre.
+                </p>
+
+                <div class="categorias-lista">
+                    <span>Hombre</span>
+                    <span>Mujer</span>
+                    <span>Hogar</span>
+                    <span>Accesorios</span>
+                    <span>Colección</span>
+                </div>
+
+                <div class="acciones">
+                    <a id="boton-ml" target="_blank" class="btn btn-principal">
+                        Ver Catálogo en Mercado Libre
+                    </a>
+                    <a id="boton-wsp" target="_blank" class="btn btn-secundario">
+                        Consultar por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="bloque-qr">
+            <img id="imagen-qr" alt="Código QR Catálogo JAMESCUSA">
+            <div class="qr-texto">
+                <h4>Catálogo en tu Celular</h4>
+                <p>Escanea el código QR con la cámara de tu celular para ver todos nuestros artículos disponibles.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var p1 = "listado.mercadolibre";
+        var p2 = ".com.uy/_CustId_257773181";
+        var urlCatalogoML = "https://" + p1 + p2;
+        document.getElementById("boton-ml").href = urlCatalogoML;
+
+        var q1 = "api.qrserver";
+        var q2 = ".com/v1/create-qr-code/";
+        var q3 = "?size=160x160&data=";
+        document.getElementById("imagen-qr").src = "https://" + q1 + q2 + q3 + encodeURIComponent(urlCatalogoML);
+
+        var wspBase = "wa.me/59895957349?text=";
+        var mensaje = "Hola JAMESCUSA! Estuve viendo su catálogo online y me gustaría consultar por un artículo (talle, medidas, disponibilidad o envío).";
+        document.getElementById("boton-wsp").href = "https://" + wspBase + encodeURIComponent(mensaje);
+    </script>
+
+</body>
+</html>
